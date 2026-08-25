@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "courses")
 @Data
@@ -22,7 +25,17 @@ public class Course {
     @Column(nullable = false)
     private CourseStatus status;
 
-    @Column(name = "instructor_id", nullable = false)
-    private Long instructorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "instructor_id", nullable = false)
+    private Instructor instructor;
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<StudentEnrollment> enrollments = new ArrayList<>();
+
+    public Course(String title, CourseStatus status, Instructor instructor) {
+        this.title = title;
+        this.status = status;
+        this.instructor = instructor;
+    }
 
 }

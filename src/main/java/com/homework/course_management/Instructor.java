@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "instructors")
 @Data
@@ -20,4 +23,12 @@ public class Instructor {
 
     @Column(nullable = false)
     private String email;
+
+    @OneToMany(mappedBy = "instructor", cascade = CascadeType.ALL)
+    private List<Course> courses = new ArrayList<>();
+
+    public Instructor(String name, String email) {
+        this.name = name;
+        this.email = email;
+    }
 }
